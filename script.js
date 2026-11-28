@@ -22,32 +22,32 @@ const celebration = {
   message:
     "Sixty years of beautiful memories, meaningful friendships, endless love, and countless blessings.\n\nAs we celebrate this special milestone, we would be delighted to share this memorable occasion with the people who have made life’s journey even more meaningful.",
   gallery: [
-    ["Family memories", "images/titotita.jpg"],
-    ["Exciting", "images/images11.jpg"],
-    ["Memorables", "images/images12.jpg"],
+    ["", "images/titotita.jpg"],
+    ["", "images/images11.jpg"],
+    ["", "images/images12.jpg"],
     // ["Travel memories", "images/images123.jpg"],
     // ["Memorables", "images/images12.jpg"],
 
-    ["Travel memories", "images/images123.jpg"],
-    ["Special occasions", "images/images21.jpg"],
+    ["", , "images/images123.jpg"],
+    ["", "images/images21.jpg"],
 
-    ["Celebrant Picture", "images/newceleb1.jpg"],
-    ["Travel memories", "images/milestone.jpg"],
+    ["", "images/newceleb1.jpg"],
+    ["", "images/milestone.jpg"],
     //<<<
 
-    ["Full of life", "images/images15.jpg"],
-    ["Lifetime", "images/images13.jpg"],
-    ["Portraits", "images/memories.jpg"],
+    ["", "images/images15.jpg"],
+    ["", "images/images13.jpg"],
+    ["", "images/memories.jpg"],
 
-    ["Fun Memories", "images/images22.jpg"],
-    ["Family memories", "images/celebrant.jpg"],
+    ["", "images/images22.jpg"],
+    ["", "images/celebrant.jpg"],
     // ["Memorables", "images/images12.jpg"],
     // ["Travel memories", "images/images123.jpg"],
-    ["Celebrant Picture", "images/newceleb2.jpg"],
+    ["", "images/newceleb2.jpg"],
 
-    ["Unforgetable", "images/images14.jpg"],
+    ["", "images/images14.jpg"],
 
-    ["Celebrations", "images/memories2.jpg"],
+    ["", "images/memories2.jpg"],
   ],
 };
 /* ============================================ */
