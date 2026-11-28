@@ -25,17 +25,29 @@ const celebration = {
     ["Family memories", "images/titotita.jpg"],
     ["Exciting", "images/images11.jpg"],
     ["Memorables", "images/images12.jpg"],
-    ["Lifetime", "images/images13.jpg"],
-    ["Unforgetable", "images/images14.jpg"],
-    ["Full of life", "images/images15.jpg"],
-    ["Celebrations", "images/memories2.jpg"],
-    ["Portraits", "images/memories.jpg"],
+    // ["Travel memories", "images/images123.jpg"],
+    // ["Memorables", "images/images12.jpg"],
+
+    ["Travel memories", "images/images123.jpg"],
     ["Special occasions", "images/images21.jpg"],
-    ["Fun Memories", "images/images22.jpg"],
-    ["Memories", "images/images23.jpg"],
-    ["Travel memories", "images/with tito/memories4.jpg"],
-    ["Family memories", "images/celebrant.jpg"],
+
+    ["Celebrant Picture", "images/newceleb1.jpg"],
     ["Travel memories", "images/milestone.jpg"],
+    //<<<
+
+    ["Full of life", "images/images15.jpg"],
+    ["Lifetime", "images/images13.jpg"],
+    ["Portraits", "images/memories.jpg"],
+
+    ["Fun Memories", "images/images22.jpg"],
+    ["Family memories", "images/celebrant.jpg"],
+    // ["Memorables", "images/images12.jpg"],
+    // ["Travel memories", "images/images123.jpg"],
+    ["Celebrant Picture", "images/newceleb2.jpg"],
+
+    ["Unforgetable", "images/images14.jpg"],
+
+    ["Celebrations", "images/memories2.jpg"],
   ],
 };
 /* ============================================ */
@@ -66,7 +78,14 @@ mas.insertAdjacentHTML(
   "beforebegin",
   '<div class="chips" id="chips" role="group" aria-label="Gallery categories"></div>',
 );
-const cats = ["All", ...new Set(ALL.map((g) => g[0]))];
+const cats = [
+  "All",
+  "Family memories",
+  "Travel memories",
+  "Celebrations",
+  "Portraits",
+  "Special occasions",
+];
 $("#chips").innerHTML = cats
   .map((c) => '<button class="chip" data-c="' + c + '">' + c + "</button>")
   .join("");
@@ -79,7 +98,14 @@ function renderG(c, re) {
   mas.innerHTML = "";
   list.forEach((g, i) => {
     const b = document.createElement("button");
-    b.className = "g rv in";
+
+    // Kung ito ang huling picture sa listahan, lagyan natin ng special class
+    if (i === list.length - 1) {
+      b.className = "g rv in last-photo";
+    } else {
+      b.className = "g rv in";
+    }
+
     b.setAttribute("aria-label", "Open photo: " + g[0]);
     b.innerHTML = '<div class="ph" data-img="' + g[1] + '">' + g[0] + "</div>";
     mas.appendChild(b);

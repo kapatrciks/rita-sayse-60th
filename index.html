@@ -28,6 +28,20 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <style>
+      /* --- BAGONG CODE PARA SA LAST PHOTO --- */
+      .g.last-photo {
+        grid-column: 1 / -1 !important; /* Sakupin ang buong lapad */
+        aspect-ratio: 16 / 9 !important; /* Gawing landscape */
+      }
+      .g.last-photo .ph {
+        aspect-ratio: 16 / 9 !important; /* Landscape shape */
+        width: 100% !important;
+      }
+
+      /* Inaalis ang sobrang space sa ilalim ng section */
+      #gallery {
+        padding-bottom: 30px !important;
+      }
       :root {
         --serif: "Cormorant Garamond", serif;
         --script: "Pinyon Script", cursive;
@@ -544,15 +558,15 @@
         }
       }
       /* gallery */
+      /* Masonry Layout */
       .mas {
-        columns: 3 240px;
-        column-gap: 18px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* Eksaktong 2 columns */
+        gap: 16px;
         margin-top: 50px;
+        width: 100%;
       }
       .g {
-        -webkit-column-break-inside: avoid;
-        break-inside: avoid;
-        margin: 0 0 18px;
         display: block;
         width: 100%;
         border: 0;
@@ -560,15 +574,23 @@
         background: none;
         cursor: zoom-in;
         overflow: hidden;
-        border-radius: 6px;
+        border-radius: 12px;
+        aspect-ratio: 3 / 4; /* Portrait shape para sa lahat ng nasa taas */
+        margin-bottom: 0;
       }
+
       .g .ph {
-        border-radius: 6px;
+        border-radius: 12px;
         transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
+
       .g:hover .ph {
-        transform: scale(1.07);
+        transform: scale(1.05);
       }
+      /* Shapes ng bawat picture */
       .g:nth-child(3n + 1) .ph {
         aspect-ratio: 3/4;
       }
@@ -581,6 +603,7 @@
       .g:nth-child(5n) .ph {
         aspect-ratio: 4/3;
       }
+
       #lb,
       #vm {
         position: fixed;
@@ -1328,26 +1351,32 @@
       }
       .chips {
         display: flex;
-        gap: 10px;
-        justify-content: center;
-        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center; /* Ibinabalik natin sa gitna */
+        flex-wrap: wrap; /* Pinapayagan pumunta sa susunod na linya */
         margin-top: 34px;
+        padding: 0 10px;
       }
       .chip {
         font: 500 0.9rem var(--sans);
-        padding: 10px 20px;
+        padding: 10px 24px;
         border: 1px solid var(--gold);
         border-radius: 30px;
         background: transparent;
         color: var(--green);
         cursor: pointer;
-        transition: 0.3s;
+        transition: all 0.3s ease;
         -webkit-tap-highlight-color: transparent;
+        white-space: nowrap;
       }
       .chip.on,
       .chip:hover {
         background: var(--green);
         color: var(--ivory);
+        transform: translateY(
+          -2px
+        ); /* Bahagyang aangat kapag pinindot o tinapatan */
+        box-shadow: 0 5px 15px rgba(63, 107, 74, 0.2);
       }
       .band {
         display: flex;
@@ -1751,7 +1780,7 @@
       </svg>
       <div class="in">
         <div class="script">You’re Invited</div>
-        <h1 data-name>[CELEBRANT NAME]</h1>
+        <h1>Rita at 60</h1>
         <div class="sub">Celebrating 60 Beautiful Years</div>
         <p></p>
         <button class="btn" id="openBtn">Open Invitation</button>
@@ -1772,7 +1801,6 @@
         <li><a href="#venue">Venue</a></li>
         <li><a href="#garden">Wishes</a></li>
         <li><a href="#rsvp">RSVP</a></li>
-        <li><a href="#share">Share</a></li>
       </ul>
     </nav>
 
@@ -1789,7 +1817,7 @@
             <h2 class="rv" style="--d: 1">
               Six Decades of Love, Life &amp; Beautiful Memories
             </h2>
-            <div class="name rv" style="--d: 2" data-name>[CELEBRANT NAME]</div>
+            <!-- <div class="name rv" style="--d: 2" data-name>[CELEBRANT NAME]</div> -->
             <div class="script rv" style="--d: 3">Celebrating 60 Years</div>
             <p class="rv" style="--d: 4">
               An extraordinary journey deserves an extraordinary celebration.
@@ -1844,8 +1872,8 @@
       <section id="story">
         <div class="wrap">
           <div class="c">
-            <div class="script rv">A journey of 60 beautiful years</div>
-            <h2 class="rv">60 Years of Beautiful Memories</h2>
+            <div class="script rv">60 Years of Beautiful Memories</div>
+
             <p class="rv" style="max-width: 560px; margin: 18px auto 0">
               Six decades filled with laughter, love, unforgettable moments, and
               countless blessings.
