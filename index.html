@@ -138,6 +138,22 @@
         outline: 2px solid var(--gold);
         outline-offset: 3px;
       }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
       /* petals */
       #petals {
         position: fixed;
@@ -584,7 +600,7 @@
       }
       #lb .stage {
         width: min(88vw, 760px);
-        max-height: 85vh;
+        height: 75vh; /* Nagbibigay ng tamang taas */
         display: flex;
         justify-content: center;
         align-items: center;
@@ -592,11 +608,8 @@
         transition: transform 0.5s;
       }
       #lb .stage .ph {
-        width: auto !important;
-        height: auto !important;
-        max-width: 100%;
-        max-height: 85vh;
-        aspect-ratio: auto;
+        width: 100%;
+        height: 100%;
         border-radius: 6px;
       }
       #lb.show .stage {
@@ -1781,7 +1794,44 @@
             <p class="rv" style="--d: 4">
               An extraordinary journey deserves an extraordinary celebration.
             </p>
-            <a class="btn rv" style="--d: 5" href="#details">See the details</a>
+
+            <!-- Scroll Hint (Walang Link, hindi nila mapipindot) -->
+            <div
+              class="rv"
+              style="
+                --d: 5;
+                margin-top: 30px;
+                pointer-events: none;
+                text-align: center;
+              "
+            >
+              <span
+                style="
+                  display: block;
+                  font: italic 1.2rem var(--serif);
+                  color: var(--gold-d);
+                  margin-bottom: 8px;
+                "
+                >Scroll to explore</span
+              >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--green)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="
+                  animation: bounce 2s infinite;
+                  margin: 0 auto;
+                  display: block;
+                "
+              >
+                <path d="M12 5v14M19 12l-7 7-7-7" />
+              </svg>
+            </div>
           </div>
           <div class="frame clip">
             <div class="ph" data-img="images/celebrant.jpg">
@@ -1805,15 +1855,22 @@
             <div class="ev rv">
               <div class="ph" data-img="images/today.jpg">Childhood photo</div>
               <div>
-                <h3>The Early Years</h3>
-                <p>[Add a short caption]</p>
+                <h3>A Beautiful Journey</h3>
+                <p>
+                  Every year brought new memories, little joys, and moments that
+                  made life what it is today. And the best is still yet to come.
+                </p>
               </div>
             </div>
             <div class="ev rv">
               <div class="ph" data-img="images/family.jpg">Family photo</div>
               <div>
-                <h3>Family &amp; Love</h3>
-                <p>[Add a short caption]</p>
+                <h3>Her Greatest Blessing</h3>
+                <p>
+                  Through the years, family has been her greatest source of
+                  love, strength, and happiness. These are the moments she will
+                  always treasure
+                </p>
               </div>
             </div>
             <div class="ev rv">
@@ -1821,17 +1878,24 @@
                 Milestone photo
               </div>
               <div>
-                <h3>A Special Milestone</h3>
-                <p>[Add a short caption]</p>
+                <h3>Memories Along the Way</h3>
+                <p>
+                  Some of the best memories are made along the way, with good
+                  people, shared laughter, and stories worth remembering.
+                </p>
               </div>
             </div>
             <div class="ev rv">
               <div class="ph" data-img="images/images23.jpg">
-                Recent portrait
+                A Heart for Teaching
               </div>
               <div>
                 <h3>Today</h3>
-                <p>[Add a short caption]</p>
+                <p>
+                  More than just a teacher, she is someone who has touched many
+                  lives through her kindness, patience, and love for what she
+                  does.
+                </p>
               </div>
             </div>
           </div>
@@ -1874,6 +1938,32 @@
               <dd data-f="venueAddress">[COMPLETE VENUE ADDRESS]</dd>
             </dl>
           </div>
+          <!-- Countdown Title -->
+          <div
+            class="rv"
+            style="text-align: center; margin-top: 60px; margin-bottom: 20px"
+          >
+            <div
+              class="script"
+              style="
+                color: var(--gold-d);
+                font-size: clamp(2rem, 4vw, 2.8rem);
+                margin-bottom: 5px;
+              "
+            >
+              Counting down to
+            </div>
+            <h3
+              style="
+                font-family: var(--serif);
+                color: var(--green);
+                font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+              "
+            >
+              The Celebration
+            </h3>
+          </div>
+
           <div class="cd rv" id="cd" aria-live="off"></div>
         </div>
       </section>
@@ -1902,8 +1992,11 @@
               </h3>
               <p data-f="venueAddress">[COMPLETE VENUE ADDRESS]</p>
               <p>
-                [Short venue description placeholder: a few words on the garden,
-                the setting and what guests can expect.]
+                A charming garden venue surrounded by lush greenery and natural
+                beauty, offering a peaceful and refreshing setting for a
+                memorable celebration. Guests can look forward to a relaxing
+                outdoor atmosphere filled with warmth, joy, and beautiful
+                moments.
               </p>
               <a class="btn" id="dir" href="#" target="_blank" rel="noopener"
                 >Get Directions</a
@@ -2022,6 +2115,81 @@
         </div>
       </section> -->
     </main>
+    <!-- Reserved Seat Notice Modal -->
+    <div
+      id="seatNotice"
+      role="dialog"
+      aria-label="Seat Reservation Notice"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 65;
+        background: rgba(20, 32, 24, 0.94);
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s;
+      "
+    >
+      <div
+        style="
+          background: var(--ivory);
+          padding: 40px 30px;
+          border-radius: 12px;
+          border: 1px solid var(--gold);
+          max-width: 440px;
+          width: 90vw;
+          text-align: center;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        "
+      >
+        <div
+          class="script"
+          style="color: var(--rose); font-size: 2.2rem; margin-bottom: 10px"
+        >
+          Please Note
+        </div>
+        <h3
+          style="
+            font-family: var(--serif);
+            color: var(--green);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+          "
+        >
+          1 Seat Reserved for You
+        </h3>
+        <p
+          style="
+            font-family: var(--sans);
+            color: var(--ink);
+            margin-bottom: 25px;
+            line-height: 1.6;
+          "
+        >
+          Due to limited seating, we have reserved
+          <strong>only 1 seat</strong> for you. We kindly ask you to confirm
+          your attendance.
+        </p>
+        <div style="display: flex; gap: 10px; justify-content: center">
+          <button
+            class="btn ghost"
+            id="seatCancel"
+            style="padding: 12px 20px; font-size: 0.9rem"
+          >
+            Cancel
+          </button>
+          <button
+            class="btn"
+            id="seatProceed"
+            style="padding: 12px 20px; font-size: 0.9rem"
+          >
+            I Understand, Proceed
+          </button>
+        </div>
+      </div>
+    </div>
 
     <div id="lb" role="dialog" aria-label="Photo viewer">
       <button class="ib" id="lbx" aria-label="Close">×</button

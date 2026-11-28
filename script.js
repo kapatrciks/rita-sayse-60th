@@ -22,11 +22,18 @@ const celebration = {
   message:
     "Sixty years of beautiful memories, meaningful friendships, endless love, and countless blessings.\n\nAs we celebrate this special milestone, we would be delighted to share this memorable occasion with the people who have made life’s journey even more meaningful.",
   gallery: [
-    ["Family memories", "images/with tito/memories3.jpg"],
-    ["Travel memories", "images/with tito/memories4.jpg"],
+    ["Family memories", "images/titotita.jpg"],
+    ["Exciting", "images/images11.jpg"],
+    ["Memorables", "images/images12.jpg"],
+    ["Lifetime", "images/images13.jpg"],
+    ["Unforgetable", "images/images14.jpg"],
+    ["Full of life", "images/images15.jpg"],
     ["Celebrations", "images/memories2.jpg"],
     ["Portraits", "images/memories.jpg"],
-    ["Special occasions", "images/childhood.jpg"],
+    ["Special occasions", "images/images21.jpg"],
+    ["Fun Memories", "images/images22.jpg"],
+    ["Memories", "images/images23.jpg"],
+    ["Travel memories", "images/with tito/memories4.jpg"],
     ["Family memories", "images/celebrant.jpg"],
     ["Travel memories", "images/milestone.jpg"],
   ],
@@ -90,9 +97,21 @@ const lb = $("#lb"),
   lbs = $("#lbs");
 function showLb() {
   const g = C.gallery[cur];
-  lbs.innerHTML = g[0];
+  lbs.innerHTML = ""; // Burahin muna ang lumang image/loading
   lbs.dataset.img = g[1];
-  img(lbs);
+
+  // Gumawa ng bagong image element
+  const i = new Image();
+  i.alt = "";
+  i.style.width = "100%";
+  i.style.height = "100%";
+  i.style.objectFit = "contain"; // SIGURADONG HINDI CUT ANG MUKHA
+  i.src = g[1];
+
+  // Kapag nag-load na ang image, idagdag sa box
+  i.onload = () => {
+    lbs.appendChild(i);
+  };
 }
 function openLb(i) {
   cur = i;
@@ -373,6 +392,8 @@ const showDone = () => {
 if (isDone()) showDone();
 $("#rsvpTab").href = C.rsvpUrl || "#";
 
+const seatNotice = document.getElementById("seatNotice");
+
 rsvpBtn.onclick = () => {
   if (!C.rsvpEmbedUrl && !C.rsvpUrl) {
     toast("RSVP form coming soon.");
@@ -383,6 +404,22 @@ rsvpBtn.onclick = () => {
     !confirm("Nakapag-RSVP ka na. Gusto mo bang mag-submit ulit?")
   )
     return;
+
+  // Show the seat notice first
+  seatNotice.style.opacity = "1";
+  seatNotice.style.pointerEvents = "auto";
+};
+
+document.getElementById("seatCancel").onclick = () => {
+  seatNotice.style.opacity = "0";
+  seatNotice.style.pointerEvents = "none";
+};
+
+document.getElementById("seatProceed").onclick = () => {
+  seatNotice.style.opacity = "0";
+  seatNotice.style.pointerEvents = "none";
+
+  // Now open the actual RSVP form
   if (!rbox.firstChild) {
     const f = document.createElement("iframe");
     f.title = "RSVP form";
