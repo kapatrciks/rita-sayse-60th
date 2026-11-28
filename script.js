@@ -870,7 +870,7 @@ b60.onkeydown = (e) => {
 };
 C.giftMessage =
   C.giftMessage ||
-  "Happy 60th! May this new chapter bloom with joy, love and laughter."; /* edit the gift message here */
+  "Come celebrate a beautiful milestone with us! Your presence would make Rita's 60th birthday even more special."; /* edit the gift message here */
 $("#giftTxt").textContent = C.giftMessage;
 $("#env").onclick = function () {
   const o = this.classList.toggle("open");
