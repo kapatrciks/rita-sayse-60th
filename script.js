@@ -28,7 +28,7 @@ const celebration = {
     // ["Travel memories", "images/images123.jpg"],
     // ["Memorables", "images/images12.jpg"],
 
-    ["", , "images/images123.jpg"],
+    ["", "images/images123.jpg"],
     ["", "images/images21.jpg"],
 
     ["", "images/newceleb1.jpg"],
