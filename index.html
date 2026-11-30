@@ -29,6 +29,30 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <style>
       /* --- BAGONG CODE PARA SA LAST PHOTO --- */
+
+      /* Custom Animations for the Spring Theme */
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      @keyframes drawPath {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      .floral-svg path {
+        stroke-dasharray: 300;
+        stroke-dashoffset: 300;
+        animation: drawPath 2.5s ease-out forwards;
+      }
+
       .g.last-photo {
         grid-column: 1 / -1 !important; /* Sakupin ang buong lapad */
         aspect-ratio: 16 / 9 !important; /* Gawing landscape */
@@ -1229,8 +1253,8 @@
       .env {
         position: relative;
         display: block;
-        width: min(300px, 80vw);
-        height: 190px;
+        width: min(340px, 90vw);
+        height: 200px; /* Simula sa maliit */
         margin: 110px auto 0;
         background: var(--blush);
         border: 1px solid var(--rose);
@@ -1240,39 +1264,65 @@
         perspective: 700px;
         font: inherit;
         -webkit-tap-highlight-color: transparent;
+        transition:
+          height 0.8s cubic-bezier(0.6, 0, 0.2, 1),
+          background 0.8s ease;
       }
+
+      /* Pagbukas: Mag-e-expand pababa para maging Letter Card */
+      .env.open {
+        height: auto;
+        min-height: 420px; /* Tinitiyak na may sapat na taas */
+        background: transparent;
+        border-color: transparent;
+      }
+
       .env .flap {
         position: absolute;
         left: 0;
         top: 0;
         width: 100%;
-        height: 105px;
+        height: 110px;
         background: #dba7a7;
         clip-path: polygon(0 0, 100% 0, 50% 100%);
         transform-origin: top;
         transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1);
         z-index: 3;
       }
-      .env .card {
-        position: absolute;
-        left: 8%;
-        right: 8%;
-        top: 14%;
-        bottom: 8%;
-        background: var(--ivory);
-        padding: 12px;
-        font: italic 1.1rem/1.4 var(--serif);
-        color: var(--green);
-        transition: transform 1s 0.5s;
-        z-index: 2;
-        display: grid;
-        place-items: center;
-        text-align: center;
-        border: 1px solid var(--gold);
-      }
+
       .env.open .flap {
         transform: rotateX(180deg);
         z-index: 1;
+      }
+
+      .env .card {
+        position: absolute;
+        left: 5%;
+        right: 5%;
+        top: 12%;
+        bottom: 5%;
+        background: var(--ivory);
+        padding: 25px 20px;
+        font: italic 0.95rem/1.6 var(--serif);
+        color: var(--green);
+        transition: all 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        border: 1px solid var(--gold);
+        opacity: 0;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .env.open .card {
+        opacity: 1;
+        transform: translateY(-10%);
+        top: 5%;
+        bottom: auto; /* Pinapayagan lumaki pababa */
+        height: auto; /* Awtomatikong mag-aadjust sa haba ng text */
       }
       .env .card {
         opacity: 0;
@@ -1799,6 +1849,7 @@
 
         <li><a href="#details">Celebration</a></li>
         <li><a href="#venue">Venue</a></li>
+        <li><a href="#dresscode">Dress Code</a></li>
         <li><a href="#garden">Wishes</a></li>
         <li><a href="#rsvp">RSVP</a></li>
       </ul>
@@ -1937,6 +1988,422 @@
             <h2 class="rv">Moments Worth Celebrating</h2>
           </div>
           <div class="mas" id="mas"></div>
+        </div>
+      </section>
+
+      <!-- DRESS CODE THEME (Spring) -->
+      <section
+        id="dresscode"
+        style="
+          background: radial-gradient(
+            ellipse at 50% 0,
+            #f0f7fa,
+            var(--ivory) 80%
+          );
+          padding: clamp(80px, 12vw, 130px) 6vw;
+          text-align: center;
+          position: relative;
+          overflow: hidden;
+        "
+      >
+        <!-- Decorative background glow -->
+        <div
+          style="
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: rgba(186, 220, 240, 0.4);
+            filter: blur(60px);
+            border-radius: 50%;
+            pointer-events: none;
+          "
+        ></div>
+
+        <div class="wrap c" style="position: relative; z-index: 2">
+          <!-- Elegant Floral Wreath SVG -->
+          <div
+            class="rv floral-svg"
+            style="
+              margin: 0 auto 25px;
+              width: 100px;
+              height: 100px;
+              color: #7ba7c4;
+            "
+          >
+            <svg
+              viewBox="0 0 100 100"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            >
+              <!-- Left Branch -->
+              <path d="M50,90 Q30,60 20,30" />
+              <path d="M30,65 Q20,65 15,55" />
+              <path d="M25,50 Q15,45 15,35" />
+              <!-- Right Branch -->
+              <path d="M50,90 Q70,60 80,30" />
+              <path d="M70,65 Q80,65 85,55" />
+              <path d="M75,50 Q85,45 85,35" />
+              <!-- Little Leaves/Florals -->
+              <circle cx="20" cy="30" r="4" fill="#fdeef0" />
+              <circle cx="80" cy="30" r="4" fill="#fdeef0" />
+              <circle cx="15" cy="35" r="3" fill="#fdeef0" />
+              <circle cx="85" cy="35" r="3" fill="#fdeef0" />
+              <circle cx="50" cy="90" r="3" fill="#7ba7c4" />
+            </svg>
+          </div>
+
+          <div
+            class="script rv"
+            style="
+              color: #7ba7c4;
+              font-size: clamp(2rem, 5vw, 3rem);
+              margin-bottom: 5px;
+            "
+          >
+            Dress Code
+          </div>
+          <h2
+            class="rv"
+            style="
+              font-family: var(--serif);
+              color: var(--deep);
+              font-size: clamp(2.5rem, 6vw, 3.8rem);
+              margin-bottom: 25px;
+              font-style: italic;
+            "
+          >
+            Spring Elegance
+          </h2>
+
+          <div
+            class="rv"
+            style="
+              width: 100px;
+              height: 1px;
+              background: linear-gradient(
+                90deg,
+                transparent,
+                #7ba7c4,
+                transparent
+              );
+              margin: 0 auto 30px;
+            "
+          ></div>
+
+          <p
+            class="rv"
+            style="
+              font-family: var(--sans);
+              font-size: clamp(1rem, 2.5vw, 1.15rem);
+              color: var(--ink);
+              max-width: 580px;
+              margin: 0 auto 50px;
+              line-height: 1.9;
+              letter-spacing: 0.03em;
+            "
+          >
+            We invite you to bloom with us. Please join the celebration dressed
+            in soft, pastel, or floral tones that reflect the freshness and
+            beauty of spring.
+          </p>
+
+          <!-- Color Palette Glass Cards -->
+          <!-- Color Palette Glass Cards -->
+          <div
+            class="rv"
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+              gap: 16px;
+              max-width: 700px;
+              margin: 0 auto;
+              padding: 0 10px;
+            "
+          >
+            <!-- 1. Baby Blue -->
+            <div
+              style="
+                animation: float 4s ease-in-out infinite;
+                animation-delay: 0s;
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                padding: 20px 10px;
+                border-radius: 16px;
+                border: 1px solid rgba(186, 220, 240, 0.6);
+                box-shadow: 0 8px 24px rgba(123, 167, 196, 0.12);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+              "
+            >
+              <div
+                style="
+                  width: 50px;
+                  height: 50px;
+                  border-radius: 50%;
+                  background: #baddf0;
+                  border: 2px solid #a0c8de;
+                  margin-bottom: 12px;
+                  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8);
+                "
+              ></div>
+              <span
+                style="
+                  font-family: var(--sans);
+                  font-size: 0.75rem;
+                  color: var(--deep);
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  font-weight: 500;
+                "
+                >Baby Blue</span
+              >
+            </div>
+
+            <!-- 2. Floral -->
+            <div
+              style="
+                animation: float 4s ease-in-out infinite;
+                animation-delay: 0.2s;
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                padding: 20px 10px;
+                border-radius: 16px;
+                border: 1px solid rgba(248, 225, 227, 0.6);
+                box-shadow: 0 8px 24px rgba(194, 86, 124, 0.12);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+              "
+            >
+              <div
+                style="
+                  width: 50px;
+                  height: 50px;
+                  border-radius: 50%;
+                  background: linear-gradient(135deg, #fdeef0 0%, #f8e1e3 100%);
+                  border: 2px solid #e8c4c0;
+                  margin-bottom: 12px;
+                  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8);
+                  position: relative;
+                  overflow: hidden;
+                "
+              >
+                <div
+                  style="
+                    position: absolute;
+                    top: 8px;
+                    left: 8px;
+                    width: 8px;
+                    height: 8px;
+                    background: #d9a3b0;
+                    border-radius: 50%;
+                    opacity: 0.6;
+                  "
+                ></div>
+                <div
+                  style="
+                    position: absolute;
+                    bottom: 12px;
+                    right: 8px;
+                    width: 10px;
+                    height: 10px;
+                    background: #f3d3c0;
+                    border-radius: 50%;
+                    opacity: 0.6;
+                  "
+                ></div>
+                <div
+                  style="
+                    position: absolute;
+                    top: 20px;
+                    right: 15px;
+                    width: 6px;
+                    height: 6px;
+                    background: #d9a3b0;
+                    border-radius: 50%;
+                    opacity: 0.6;
+                  "
+                ></div>
+              </div>
+              <span
+                style="
+                  font-family: var(--sans);
+                  font-size: 0.75rem;
+                  color: var(--deep);
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  font-weight: 500;
+                "
+                >Floral</span
+              >
+            </div>
+
+            <!-- 3. Sage -->
+            <div
+              style="
+                animation: float 4s ease-in-out infinite;
+                animation-delay: 0.4s;
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                padding: 20px 10px;
+                border-radius: 16px;
+                border: 1px solid rgba(207, 230, 200, 0.6);
+                box-shadow: 0 8px 24px rgba(63, 107, 74, 0.12);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+              "
+            >
+              <div
+                style="
+                  width: 50px;
+                  height: 50px;
+                  border-radius: 50%;
+                  background: #cfe6c8;
+                  border: 2px solid #a6c99c;
+                  margin-bottom: 12px;
+                  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8);
+                "
+              ></div>
+              <span
+                style="
+                  font-family: var(--sans);
+                  font-size: 0.75rem;
+                  color: var(--deep);
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  font-weight: 500;
+                "
+                >Sage</span
+              >
+            </div>
+
+            <!-- 4. Lavender -->
+            <div
+              style="
+                animation: float 4s ease-in-out infinite;
+                animation-delay: 0.6s;
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                padding: 20px 10px;
+                border-radius: 16px;
+                border: 1px solid rgba(203, 191, 220, 0.6);
+                box-shadow: 0 8px 24px rgba(141, 122, 168, 0.12);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+              "
+            >
+              <div
+                style="
+                  width: 50px;
+                  height: 50px;
+                  border-radius: 50%;
+                  background: #cbbfdc;
+                  border: 2px solid #a895c2;
+                  margin-bottom: 12px;
+                  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8);
+                "
+              ></div>
+              <span
+                style="
+                  font-family: var(--sans);
+                  font-size: 0.75rem;
+                  color: var(--deep);
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  font-weight: 500;
+                "
+                >Lavender</span
+              >
+            </div>
+
+            <!-- 5. Blush Pink -->
+            <div
+              style="
+                animation: float 4s ease-in-out infinite;
+                animation-delay: 0.8s;
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                padding: 20px 10px;
+                border-radius: 16px;
+                border: 1px solid rgba(248, 225, 227, 0.6);
+                box-shadow: 0 8px 24px rgba(194, 86, 124, 0.12);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+              "
+            >
+              <div
+                style="
+                  width: 50px;
+                  height: 50px;
+                  border-radius: 50%;
+                  background: #f8e1e3;
+                  border: 2px solid #e8c4c0;
+                  margin-bottom: 12px;
+                  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8);
+                "
+              ></div>
+              <span
+                style="
+                  font-family: var(--sans);
+                  font-size: 0.75rem;
+                  color: var(--deep);
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  font-weight: 500;
+                "
+                >Blush Pink</span
+              >
+            </div>
+
+            <!-- 6. Yellow -->
+            <div
+              style="
+                animation: float 4s ease-in-out infinite;
+                animation-delay: 1s;
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                padding: 20px 10px;
+                border-radius: 16px;
+                border: 1px solid rgba(246, 227, 160, 0.6);
+                box-shadow: 0 8px 24px rgba(201, 161, 91, 0.12);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+              "
+            >
+              <div
+                style="
+                  width: 50px;
+                  height: 50px;
+                  border-radius: 50%;
+                  background: #f6e3a0;
+                  border: 2px solid #d4b871;
+                  margin-bottom: 12px;
+                  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8);
+                "
+              ></div>
+              <span
+                style="
+                  font-family: var(--sans);
+                  font-size: 0.75rem;
+                  color: var(--deep);
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  font-weight: 500;
+                "
+                >Yellow</span
+              >
+            </div>
+          </div>
         </div>
       </section>
 

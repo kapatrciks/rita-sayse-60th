@@ -180,34 +180,7 @@ if (vp) {
     vo.classList.toggle("show");
   };
 }
-$("#details").insertAdjacentHTML(
-  "beforebegin",
-  '<section id="reel"><div class="wrap c"><div class="script rv">Scroll through time</div><h2 class="rv">Discover a Memory</h2><p id="rc"></p><button class="btn ghost" id="surp">Surprise me</button></div><div class="tw"><div class="track" id="track"></div></div></section>',
-);
-const N = ALL.length;
-$("#rc").textContent = "Memory 1 of " + N;
-ALL.forEach((g, i) => {
-  const b = document.createElement("button");
-  b.className = "pn";
-  b.setAttribute("aria-label", "Open memory: " + g[0]);
-  b.innerHTML =
-    '<div class="ph" data-img="' +
-    g[1] +
-    '">' +
-    g[0] +
-    '</div><span class="cap">' +
-    g[0] +
-    "</span>";
-  b.onclick = () => {
-    C.gallery = ALL;
-    openLb(i);
-  };
-  $("#track").appendChild(b);
-});
-$("#surp").onclick = () => {
-  C.gallery = ALL;
-  openLb(Math.floor(Math.random() * N));
-};
+
 $("#gallery").insertAdjacentHTML(
   "beforebegin",
   '<div class="band" aria-hidden="true">' +
@@ -651,28 +624,7 @@ if (window.gsap && window.ScrollTrigger && !RM) {
       },
     },
   );
-  const tr = $("#track");
-  ScrollTrigger.config({ ignoreMobileResize: true });
-  $("#reel").classList.add("pin");
-  gsap.to(tr, {
-    x: () => -Math.max(0, tr.scrollWidth - innerWidth),
-    ease: "none",
-    scrollTrigger: {
-      trigger: "#reel",
-      pin: true,
-      start: "top top",
-      end: () => "+=" + Math.max(1, tr.scrollWidth - innerWidth),
-      scrub: 0.6,
-      invalidateOnRefresh: true,
-      onUpdate: (s) => {
-        $("#rc").textContent =
-          "Memory " +
-          (1 + Math.min(N - 1, Math.floor(s.progress * N))) +
-          " of " +
-          N;
-      },
-    },
-  });
+
   const dd = $("#details"),
     dv = '<svg viewBox="0 0 300 300"><use href="#spray"/></svg>';
   dd.insertAdjacentHTML(
@@ -870,8 +822,12 @@ b60.onkeydown = (e) => {
 };
 C.giftMessage =
   C.giftMessage ||
-  "Come celebrate a beautiful milestone with us! Your presence would make Rita's 60th birthday even more special."; /* edit the gift message here */
-$("#giftTxt").textContent = C.giftMessage;
+  "<b style='font-size: 1.2rem; color: var(--rose); font-family: var(--sans); letter-spacing: 0.05em; display: block; margin-bottom: 15px;'>Shhh… It’s a Surprise! 🤫</b>" +
+    "<span style='display: block; margin-bottom: 15px;'>Just a little reminder that this is a surprise party for our celebrant, so please keep it a secret and don't let her know anything about the celebration!</span>" +
+    "<span style='display: block; margin-bottom: 15px;'>We hope everyone can arrive at the venue around <b>10:30–11:00 AM</b> so we can prepare for the big reveal before she arrives.</span>" +
+    "<span style='display: block; margin-bottom: 15px;'>Let's all work together to make this day extra special for her!</span>" +
+    "<span style='display: block; font-family: var(--script); font-size: 1.8rem; color: var(--gold-d);'>See you there! ♡</span>";
+$("#giftTxt").innerHTML = C.giftMessage;
 $("#env").onclick = function () {
   const o = this.classList.toggle("open");
   if (o) {
